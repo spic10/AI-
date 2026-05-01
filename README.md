@@ -1,36 +1,142 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MiMo Orbit Lab
 
-## Getting Started
+MiMo Orbit Lab 是一个面向“小米百万 token 激励计划”的完整软件项目示例。它把多份长文本资料整合为一份结构化分析报告，输出内容包括：
 
-First, run the development server:
+- 一句话项目定位
+- 执行摘要
+- 关键发现
+- 风险与机会评分
+- 可直接复用的提交清单
+- 演示脚本
+- 证据摘录与来源说明
+
+这个项目不是简单的聊天页面，而是一个强调“长上下文能力可见化”的 AI 应用。它适合用来展示：
+
+- 多文档整合分析
+- 证据化结论生成
+- 比赛 / 路演 / 汇报材料自动整理
+- MiMo 或 OpenAI 兼容模型接入
+
+## 为什么这个项目适合参赛
+
+根据小米 MiMo Orbit 激励计划公开页面，活动在北京时间 2026 年 4 月 28 日 00:00 开始，2026 年 5 月 28 日 00:00 结束，评估重点包括：
+
+- AI 工具
+- 底层模型
+- 项目描述
+- 证明材料
+
+MiMo Orbit Lab 正好围绕这些维度设计：
+
+- `AI 工具`：提供真实可运行的软件界面与后端 API
+- `底层模型`：支持接入 MiMo / OpenAI 兼容接口
+- `项目描述`：自动生成结构化项目定位与亮点文案
+- `证明材料`：支持导出 Markdown 报告，便于截图、录屏、提交
+
+## 核心特性
+
+- 开箱即用的样例数据，打开就能演示
+- 无 API Key 时自动回退为 Demo 模式
+- 有 API Key 时调用真实模型生成结果
+- 结构化输出，适合直接复用到报名材料
+- 现代化前端界面，适合录屏展示
+- 可导出 Markdown 报告，方便二次整理
+
+## 技术栈
+
+- Next.js 16
+- React 19
+- TypeScript
+- App Router
+- OpenAI SDK
+- Zod
+
+## 本地运行
+
+在项目目录执行：
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+然后打开：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+[http://localhost:3000](http://localhost:3000)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 环境变量
 
-## Learn More
+复制 `.env.example` 为 `.env.local`，然后按需填写：
 
-To learn more about Next.js, take a look at the following resources:
+```env
+MIMO_API_KEY=
+MIMO_BASE_URL=
+MIMO_MODEL=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+OPENAI_API_KEY=
+OPENAI_BASE_URL=
+OPENAI_MODEL=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+说明：
 
-## Deploy on Vercel
+- 如果你有 MiMo 平台提供的 OpenAI 兼容接口，优先填写 `MIMO_*`
+- 如果你想先用别的兼容模型验证，也可以填写 `OPENAI_*`
+- 如果没有任何 Key，项目会自动进入 `Demo Fallback` 模式，依然可以完整展示流程
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 当前项目结构
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+  app/
+    api/analyze/route.ts    # 分析 API
+    globals.css             # 全局样式
+    layout.tsx              # 页面元信息
+    page.tsx                # 主界面
+  lib/
+    demo-analysis.ts        # Demo 模式生成逻辑
+    mimo-client.ts          # MiMo / OpenAI 兼容接口调用
+    sample-docs.ts          # 内置样例数据
+  types/
+    analysis.ts             # 类型定义
+```
+
+## 产品演示流程建议
+
+适合录屏或给评审现场展示的流程：
+
+1. 打开首页，介绍这是一个“长上下文资料转提交材料”的产品
+2. 展示左侧多份资料输入区，说明可接入研究、需求、访谈、路线图等内容
+3. 点击 `Analyze Project`
+4. 展示右侧生成的项目定位、摘要、关键发现和行动建议
+5. 打开 Evidence 模块，说明每个结论都能追溯来源
+6. 点击导出 Markdown，证明结果可直接进入申请表或汇报材料
+
+## 适合直接复用到申请表的项目描述
+
+你可以把下面这段作为基础版本继续润色：
+
+> MiMo Orbit Lab 是一个面向长上下文资料分析的 AI 工作台。它能将多份项目文档、研究笔记、用户反馈和策略材料整合为结构化报告，自动输出项目定位、关键亮点、风险分析、演示脚本和证据摘录。项目重点展示百万级上下文能力在真实产品流程中的价值，让模型的长文本整合、跨文档归纳和可追溯推理能力以可视化方式被直接感知。
+
+## 后续增强建议
+
+- 接入真实文件上传与解析
+- 支持 PDF / Markdown / TXT 批量导入
+- 增加流式输出与历史会话
+- 增加模型切换器与延迟/成本指标
+- 增加评审专用展示模式
+- 增加一键生成参赛摘要、路演稿、产品介绍页
+
+## 验证状态
+
+已在本地通过：
+
+- `npm run lint`
+- `npm run build`
+
+## 注意事项
+
+我目前已经确认了小米激励计划的公开时间与评估重点，但没有从官方文档中完全确认 MiMo API 的最新字段细节。因此项目默认采用“OpenAI 兼容配置”方式接入模型：
+
+- 如果你的 MiMo 平台提供 `baseURL + API key + model`，通常可以直接填入环境变量使用
+- 如果后续你拿到更明确的官方接口格式，我可以再帮你把这一层改成精准适配版本
